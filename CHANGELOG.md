@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.0.0 (unreleased)
+
+### ⚠ BREAKING CHANGES
+
+- Single-page redesign: `/projects`, `/resume` and `/contact` now redirect (301) to `/#work`, `/#cv` and `/#contact`.
+- Contact form, `/api/contact`, Discord webhook and Turnstile removed; their environment variables are no longer used.
+
+### Features
+
+- Minimal monospace design (JetBrains Mono) keeping the zinc / amber / blue theme, with tool icons, project filters and private-site markers.
+- New projects: Diptyque Paris, Jardin d'Acclimatation, Inside LVMH, Louis Vuitton (LV Essentials).
+- `AGENTS.md` and vendored first-party agent skills (`nuxt-ui`, `web-design-guidelines`).
+
+### Chores
+
+- Upgrade Nuxt 4.7, Nuxt UI 4.13, Tailwind 4.3.5, pnpm 12.23 and tooling; add `@iconify-json/simple-icons`; drop `discord.js`, `@nuxtjs/turnstile`, `zod`, `h3`, `@nuxt/scripts`. TypeScript stays on 6.0.3 (vue-tsc 3.3.14 still fails with 7.0.2).
+
 ## [1.1.4](https://github.com/meeehdi-dev/meeehdi.dev/compare/v1.1.3...v1.1.4) (2026-07-25)
 
 ### Bug Fixes

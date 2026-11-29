@@ -1,38 +1,52 @@
 <script setup lang="ts">
-const navigationItems = ref([
-  { label: "/home", to: "/", icon: "lucide:home" },
-  { label: "/projects", to: "/projects", icon: "lucide:folders" },
-  { label: "/resume", to: "/resume", icon: "lucide:file-text" },
-  { label: "/contact", to: "/contact", icon: "lucide:message-circle" },
-]);
+const items = [
+  { label: "projets", icon: "lucide:folder-code", id: "work" },
+  { label: "cv", icon: "lucide:file-text", id: "cv" },
+  { label: "contact", icon: "lucide:at-sign", id: "contact" },
+];
+const active = useScrollSpy(items.map((i) => i.id));
+
+const scrolled = ref(false);
+const onScroll = () => (scrolled.value = window.scrollY > 8);
+onMounted(() => {
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+});
+onBeforeUnmount(() => window.removeEventListener("scroll", onScroll));
 </script>
 
 <template>
-  <UHeader mode="drawer">
+  <UHeader
+    to="/"
+    title="meeehdi.dev"
+    :toggle="false"
+    :ui="{
+      root: ['transition-colors', scrolled ? 'border-default' : 'border-transparent'],
+      container: 'max-w-180',
+      title: 'gap-2.5 text-base',
+    }"
+  >
+    <!-- UHeader already wraps this slot in a link to `to`: no nested link here. -->
     <template #title>
-      <div class="flex items-center gap-2">
-        <img
-          src="/kokoro-soft.png"
-          class="light:drop-shadow-primary h-16 p-1 drop-shadow-sm"
-          alt="Logo Kokoro Soft"
-        />
-        <span class="text-4xl lg:text-7xl">meeehdi.dev</span>
-      </div>
+      <img src="/kokoro-soft.png" alt="" class="h-6" />
+      <span>meeehdi<span class="text-primary">.</span>dev</span>
     </template>
     <template #right>
-      <UNavigationMenu
-        :items="navigationItems"
-        :ui="{ linkLeadingIcon: 'size-4', root: 'hidden lg:flex' }"
-      />
-      <ColorModeToggle class="hidden lg:flex" />
-    </template>
-    <template #body>
-      <UNavigationMenu
-        :items="navigationItems"
-        :ui="{ linkLeadingIcon: 'size-4' }"
-        orientation="vertical"
-      />
-      <ColorModeToggle tooltip />
+      <nav aria-label="Navigation" class="flex items-center gap-1">
+        <UButton
+          v-for="item in items"
+          :key="item.id"
+          :to="`/#${item.id}`"
+          :icon="item.icon"
+          :aria-label="item.label"
+          :color="active === item.id ? 'primary' : 'neutral'"
+          variant="ghost"
+          class="font-normal"
+        >
+          <span class="hidden sm:inline">{{ item.label }}</span>
+        </UButton>
+        <ColorModeToggle />
+      </nav>
     </template>
   </UHeader>
 </template>
