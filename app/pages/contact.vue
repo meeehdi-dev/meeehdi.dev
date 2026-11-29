@@ -12,17 +12,7 @@
             class="h-6 cursor-pointer object-contain brightness-1000 saturate-0 hover:brightness-200"
           />
         </ULink>
-        <ULink
-          href="https://app.comet.co/freelancer/profile/Mvbm94EbYA?params=eyJhbm9ueW1pemUiOmZhbHNlLCJkZXNpZ25Nb2RlIjpmYWxzZSwicmVhZE9ubHkiOnRydWV9"
-          target="_blank"
-        >
-          <img src="/comet.svg" class="h-6 cursor-pointer object-contain hover:brightness-80" />
-        </ULink>
       </div>
-    </template>
-    <template #body>
-      <USeparator icon="lucide:mail" size="sm" class="mb-4 md:mb-8" type="dashed" />
-      <ContactForm />
     </template>
   </UPageSection>
 </template>
