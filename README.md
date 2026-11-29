@@ -55,11 +55,7 @@ Configure the application in Coolify:
 
 The existing multi-stage Dockerfile uses the maintained `node:lts-alpine` image, frozen pnpm install, and standalone Nuxt `.output` server. Corepack bootstraps pnpm from the manifest; the tracked local CLI uses the same version. No separate version pin or production dependency installation is needed.
 
-Set these **runtime** environment variables, as listed in `.env.example`:
-
-- `NUXT_DISCORD_WEBHOOK_URL`: Discord webhook URL (secret).
-- `NUXT_TURNSTILE_SECRET_KEY`: Turnstile verification secret (secret).
-- `NUXT_PUBLIC_TURNSTILE_SITE_KEY`: public site key for the deployed hostname.
+No runtime environment variables are required since 2.0.0 (the contact form, Discord webhook and Turnstile were removed). Delete `NUXT_DISCORD_WEBHOOK_URL`, `NUXT_TURNSTILE_SECRET_KEY` and `NUXT_PUBLIC_TURNSTILE_SITE_KEY` from the Coolify application.
 
 Do not put secrets in build arguments or the image. `.env*`, dependencies, and generated output are excluded from the Docker context. The server listens on port 3000; route traffic through Coolify's proxy/TLS.
 
@@ -67,7 +63,7 @@ Do not put secrets in build arguments or the image. `.env*`, dependencies, and g
 
 1. Record the current app configuration, known-good image tag, domain/TLS, and environment settings. Keep the old production app/image available.
 2. Connect source through the GitHub App. Configure a replacement/source-build application as supported by your Coolify version, initially with **manual deployment** to avoid overlapping triggers. Check disk and memory capacity for on-host builds.
-3. After review, merge and wait for CI to pass. Manually build the merged commit in Coolify. Check `/`, `/resume`, `/projects`, `/contact`, icons/styles, form required/email validation, and runtime Turnstile configuration. Test a real challenge and delivery only with approved test credentials and a disposable destination.
+3. After review, merge and wait for CI to pass. Manually build the merged commit in Coolify. Check `/` (both color modes, icons, fonts), `/api/health`, `/sitemap.xml`, and that `/projects`, `/resume`, `/contact` return 301 to `/#work`, `/#cv`, `/#contact`.
 4. Switch traffic only after verification. Optionally enable deploy-on-push to protected `main`. A Coolify push webhook does **not** wait for GitHub CI completion: PR checks guard normal merges, but bypass pushes or failing post-merge checks may still deploy. Keep manual deployments if this is insufficient.
 5. After successful cutover, remove obsolete GitHub `COOLIFY_API_TOKEN`, `COOLIFY_API_URL`, `COOLIFY_APP_UUID`, unused Production-environment settings, and registry credentials only after checking other consumers. Keep old images until rollback is unnecessary. Superseded PRs (#64 image workflow, #50 TypeScript 7, #52 Node 25) require human disposition.
 6. Roll back by restoring the known-good app/image, routing, and recorded configuration. No data migrations are introduced.
