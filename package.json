@@ -28,11 +28,11 @@
   "devDependencies": {
     "@iconify-json/fa6-brands": "^1.2.6",
     "@iconify-json/fa6-solid": "^1.2.4",
-    "@iconify-json/lucide": "^1.2.161",
-    "@iconify-json/simple-icons": "^1.2.104",
+    "@iconify-json/lucide": "^1.2.162",
+    "@iconify-json/simple-icons": "^1.2.105",
     "jscpd": "^5.4.3",
     "knip": "^6.49.0",
-    "pnpm": "12.23.0",
+    "pnpm": "12.25.1",
     "typescript": "^6.0.3",
     "vue-tsc": "^3.3.14"
   },
