@@ -4,3 +4,7 @@ allowBuilds:
   # Links the reviewed native CLI within pnpm's own package directory.
   pnpm: true
   vue-demi: true
+# Patched majors for audit advisories (transitive via nitropack > @vercel/nft, archiver).
+overrides:
+  "@mapbox/node-pre-gyp>tar": ^8.0.2
+  "readdir-glob>minimatch": ^11.0.10

@@ -1,6 +1,6 @@
 # meeehdi.dev
 
-Personal site built with Nuxt and Nuxt UI. Use the latest Node LTS (`mise install` selects it; `engines.node` requires at least 26) and the pnpm version in `package.json` (Corepack reads `packageManager`).
+Personal site built with Nuxt and Nuxt UI. Use Node 26.15.1 (`mise install` selects it; `engines.node` requires at least 26.15.1) and the pnpm version in `package.json` (Corepack reads `packageManager`).
 
 ## Development and quality checks
 
@@ -53,7 +53,7 @@ Configure the application in Coolify:
 | Health check        | `GET /api/health`, default timing                        |
 | Domain / TLS        | Preserve the existing production domain and TLS settings |
 
-The existing multi-stage Dockerfile uses the maintained `node:lts-alpine` image, frozen pnpm install, and standalone Nuxt `.output` server. Corepack bootstraps pnpm from the manifest; the tracked local CLI uses the same version. No separate version pin or production dependency installation is needed.
+The existing multi-stage Dockerfile uses the maintained `node:26.15.1-alpine` image, frozen pnpm install, and standalone Nuxt `.output` server. Corepack bootstraps pnpm from the manifest; the tracked local CLI uses the same version. No separate version pin or production dependency installation is needed.
 
 No runtime environment variables are required since 2.0.0 (the contact form, Discord webhook and Turnstile were removed). Delete `NUXT_DISCORD_WEBHOOK_URL`, `NUXT_TURNSTILE_SECRET_KEY` and `NUXT_PUBLIC_TURNSTILE_SITE_KEY` from the Coolify application.
 
