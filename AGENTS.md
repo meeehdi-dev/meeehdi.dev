@@ -12,7 +12,7 @@ Personal portfolio for meeehdi.dev: a single French page built with Nuxt 4, Nuxt
 
 ## Commands
 
-Node LTS via `mise`, pnpm version from `packageManager`.
+Node 26.15.1 via `mise` (keep `mise.toml`, `Dockerfile`, `engines` and CI in sync), pnpm version from `packageManager`.
 
 ```sh
 pnpm install --frozen-lockfile
