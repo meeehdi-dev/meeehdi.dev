@@ -12,7 +12,7 @@ Personal portfolio for meeehdi.dev: a single French page built with Nuxt 4, Nuxt
 
 ## Commands
 
-Node 26.15.1 via `mise` (keep `mise.toml`, `Dockerfile`, `engines` and CI in sync), pnpm version from `packageManager`.
+Node is pinned to major 26 via `mise` (`mise.toml` `26`, CI `26`, Docker `node:26-alpine`, `engines` floor `>=26.15.1`), pnpm version from `packageManager`.
 
 ```sh
 pnpm install --frozen-lockfile

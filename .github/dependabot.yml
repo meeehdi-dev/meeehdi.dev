@@ -5,13 +5,12 @@ updates:
       default-days: 7
     directory: "/"
     schedule:
-      interval: "daily"
-      time: "10:00" # (UTC)
-    labels:
-      - "dependabot"
-    commit-message:
-      prefix: "chore"
-      include: "scope"
+      interval: "weekly"
+    ignore:
+      # expires: 2026-12-25 tar 8 blocked: nuxt>nitropack>@vercel/nft>@mapbox/node-pre-gyp@2.0.3 requires tar ^7.4.0 (mapbox/node-pre-gyp#1041)
+      - dependency-name: "tar"
+      # expires: 2026-12-25 minimatch 11 blocked: nitropack>archiver@8.0.0>readdir-glob@3 requires minimatch ^10; fixed readdir-glob@4 needs archiver bump
+      - dependency-name: "minimatch"
     groups:
       npm-minor-patch:
         patterns:
@@ -24,13 +23,7 @@ updates:
       default-days: 7
     directory: "/"
     schedule:
-      interval: "daily"
-      time: "10:00" # (UTC)
-    labels:
-      - "dependabot"
-    commit-message:
-      prefix: "chore"
-      include: "scope"
+      interval: "weekly"
     groups:
       docker-minor-patch:
         patterns:
@@ -43,13 +36,7 @@ updates:
       default-days: 7
     directory: "/"
     schedule:
-      interval: "daily"
-      time: "10:00" # (UTC)
-    labels:
-      - "dependabot"
-    commit-message:
-      prefix: "chore"
-      include: "scope"
+      interval: "weekly"
     groups:
       github-actions-minor-patch:
         patterns:
