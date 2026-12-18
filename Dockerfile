@@ -22,6 +22,8 @@ ENV NODE_ENV=production
 
 COPY --from=build /app/.output /app
 
+USER node
+
 EXPOSE 3000/tcp
 
 ENTRYPOINT [ "node", "/app/server/index.mjs" ]
