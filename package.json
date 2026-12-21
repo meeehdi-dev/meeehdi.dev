@@ -28,10 +28,10 @@
   "devDependencies": {
     "@iconify-json/fa6-brands": "^1.2.6",
     "@iconify-json/fa6-solid": "^1.2.4",
-    "@iconify-json/lucide": "^1.2.165",
-    "@iconify-json/simple-icons": "^1.2.106",
+    "@iconify-json/lucide": "^1.2.166",
+    "@iconify-json/simple-icons": "^1.2.107",
     "jscpd": "^5.4.3",
-    "knip": "^6.55.0",
+    "knip": "^6.56.0",
     "pnpm": "12.29.0",
     "typescript": "^6.0.3",
     "vue-tsc": "^3.4.1"
